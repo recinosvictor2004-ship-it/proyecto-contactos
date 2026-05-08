@@ -22,15 +22,24 @@ def menu():
 
         op = input("Opción: ").strip()
 
-        if op == "1": materias_primas.listar()
-        elif op == "2": reporte_proveedores()
-        elif op == "3": produccion.listar()
-        elif op == "4": productos.listar()
-        elif op == "5": reporte_clientes()
-        elif op == "6": ventas.listar()
-        elif op == "7": inventario.mostrar()
-        elif op == "0": break
-        else: print("⚠ Opción inválida.")
+        if op == "1":
+            materias_primas.listar()
+        elif op == "2":
+            reporte_proveedores()
+        elif op == "3":
+            reporte_ordenes_produccion()
+        elif op == "4":
+            productos.listar()
+        elif op == "5":
+            reporte_clientes()
+        elif op == "6":
+            reporte_ordenes_venta()
+        elif op == "7":
+            inventario.mostrar()
+        elif op == "0":
+            break
+        else:
+            print("⚠ Opción inválida.")
 
 def reporte_proveedores():
     data = proveedores.cargar()
@@ -61,3 +70,19 @@ def reporte_clientes():
                 print(f"  > {t}")
         else:
             print("  (Sin historial)")
+
+def reporte_ordenes_produccion():
+    print("\n=== Reporte de Órdenes de Producción ===")
+    # Se delega al módulo produccion; se asume que listar muestra estado, fechas, etc.
+    try:
+        produccion.listar()
+    except Exception as e:
+        print(f"Error al generar reporte de producción: {e}")
+
+def reporte_ordenes_venta():
+    print("\n=== Reporte de Órdenes de Venta ===")
+    # Se delega al módulo ventas; se asume que listar muestra estado, fechas, etc.
+    try:
+        ventas.listar()
+    except Exception as e:
+        print(f"Error al generar reporte de ventas: {e}")
