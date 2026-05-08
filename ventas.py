@@ -59,11 +59,16 @@ def registrar():
         total += subtotal
         items.append({"codigo": cod_prod, "cantidad": cant, "subtotal": subtotal})
 
+    fecha_creacion = non_empty("Fecha de creación (YYYY-MM-DD): ")
+    fecha_entrega_estimada = non_empty("Fecha de entrega estimada (YYYY-MM-DD): ")
+
     orden = {
         "codigo": codigo,
         "cliente": cod_cli,
         "items": items,
         "total": total,
+        "fecha_creacion": fecha_creacion,
+        "fecha_entrega_estimada": fecha_entrega_estimada,
         "estado": "Pendiente"
     }
 

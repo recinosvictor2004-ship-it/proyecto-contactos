@@ -35,7 +35,7 @@ def registrar():
     cod_prod = non_empty("Código del producto a fabricar: ")
     prod = next((p for p in prods if p["codigo"] == cod_prod), None)
     if not prod:
-        print(" Producto no encontrado.")
+        print("⚠ Producto no encontrado.")
         return
 
     cantidad = positive_int("Cantidad a producir: ")
@@ -57,17 +57,22 @@ def registrar():
         cant = positive_int("Cantidad requerida: ")
         requeridas.append({"codigo": cod_mat, "cantidad": cant})
 
+    fecha_inicio = non_empty("Fecha de inicio (YYYY-MM-DD): ")
+    fecha_fin_estimada = non_empty("Fecha de finalización estimada (YYYY-MM-DD): ")
+
     orden = {
         "codigo": codigo,
         "producto": cod_prod,
         "cantidad": cantidad,
         "materias": requeridas,
+        "fecha_inicio": fecha_inicio,
+        "fecha_fin_estimada": fecha_fin_estimada,
         "estado": "Pendiente"
     }
 
     data.append(orden)
     guardar(data)
-    print(" Orden registrada.")
+    print("✅ Orden registrada.")
 
 def listar():
     data = cargar()
@@ -98,4 +103,4 @@ def cambiar_estado():
 
     orden["estado"] = nuevo
     guardar(data)
-    print(" Estado actualizado.")
+    print("✅ Estado actualizado.")

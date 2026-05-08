@@ -26,18 +26,22 @@ def registrar():
     descripcion = non_empty("Descripción: ")
     precio = non_negative_float("Precio de venta: ")
     stock = positive_int("Stock inicial: ")
+    fecha_fabricacion = non_empty("Fecha de fabricación (YYYY-MM-DD): ")
+    fecha_vencimiento = input("Fecha de vencimiento (YYYY-MM-DD, opcional): ").strip() or None
 
     item = {
         "codigo": codigo,
         "nombre": nombre,
         "descripcion": descripcion,
         "precio": precio,
-        "stock": stock
+        "stock": stock,
+        "fecha_fabricacion": fecha_fabricacion,
+        "fecha_vencimiento": fecha_vencimiento
     }
 
     data.append(item)
     guardar(data)
-    print("✅ Registrado.")
+    print("Registrado.")
 
 def listar():
     data = cargar()

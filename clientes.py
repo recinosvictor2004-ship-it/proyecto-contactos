@@ -36,7 +36,8 @@ def registrar():
         "direccion": direccion,
         "tel_cel": tel_cel,
         "tel_fijo": tel_fijo,
-        "correo": correo
+        "correo": correo,
+        "historial_transacciones": []
     }
 
     data.append(item)
