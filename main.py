@@ -44,10 +44,14 @@ def materias_menu():
         print("\n=== Materias Primas ===")
         print("1. Registrar")
         print("2. Listar")
+        print("3. Editar")
+        print("4. Eliminar")
         print("0. Volver")
         op = input("Opción: ").strip()
         if op == "1": materias_primas.registrar()
         elif op == "2": materias_primas.listar()
+        elif op == "3": materias_primas.editar()
+        elif op == "4": materias_primas.eliminar()
         elif op == "0": break
 
 def proveedores_menu():
@@ -55,10 +59,14 @@ def proveedores_menu():
         print("\n=== Proveedores ===")
         print("1. Registrar")
         print("2. Listar")
+        print("3. Editar")
+        print("4. Eliminar")
         print("0. Volver")
         op = input("Opción: ").strip()
         if op == "1": proveedores.registrar()
         elif op == "2": proveedores.listar()
+        elif op == "3": proveedores.editar()
+        elif op == "4": proveedores.eliminar()
         elif op == "0": break
 
 def productos_menu():
@@ -66,10 +74,14 @@ def productos_menu():
         print("\n=== Productos Finales ===")
         print("1. Registrar")
         print("2. Listar")
+        print("3. Editar")
+        print("4. Eliminar")
         print("0. Volver")
         op = input("Opción: ").strip()
         if op == "1": productos.registrar()
         elif op == "2": productos.listar()
+        elif op == "3": productos.editar()
+        elif op == "4": productos.eliminar()
         elif op == "0": break
 
 def clientes_menu():
@@ -77,10 +89,14 @@ def clientes_menu():
         print("\n=== Clientes ===")
         print("1. Registrar")
         print("2. Listar")
+        print("3. Editar")
+        print("4. Eliminar")
         print("0. Volver")
         op = input("Opción: ").strip()
         if op == "1": clientes.registrar()
         elif op == "2": clientes.listar()
+        elif op == "3": clientes.editar()
+        elif op == "4": clientes.eliminar()
         elif op == "0": break
 
 def produccion_menu():

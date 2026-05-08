@@ -2,7 +2,8 @@
 # Sprint 2 - Materias Primas
 
 from persistence import load_json, save_json
-from validators import non_empty, positive_int, non_negative_float, unique_code
+from validators import non_empty, positive_int, non_negative_float, unique_code, date
+import inventario
 
 FILE = "materias_primas.json"
 
@@ -27,8 +28,8 @@ def registrar():
     proveedor = non_empty("Proveedor: ")
     stock = positive_int("Cantidad en stock: ")
     precio = non_negative_float("Precio por unidad: ")
-    fecha_adquisicion = non_empty("Fecha de adquisición (YYYY-MM-DD): ")
-    fecha_vencimiento = input("Fecha de vencimiento (YYYY-MM-DD, opcional): ").strip() or None
+    fecha_adquisicion = date("Fecha de adquisición (dd/mm/aaaa): ")
+    fecha_vencimiento = date("Fecha de vencimiento (dd/mm/aaaa, Enter para omitir): ", optional=True)
 
     item = {
         "codigo": codigo,
@@ -43,7 +44,8 @@ def registrar():
 
     data.append(item)
     guardar(data)
-    print("Registrado.")
+    inventario.sumar_materia(codigo, stock)
+    print("✅ Registrado.")
 
 def listar():
     data = cargar()
@@ -52,4 +54,57 @@ def listar():
         print("No hay registros.")
         return
     for m in data:
-        print(f"{m['codigo']} - {m['nombre']} (Stock: {m['stock']})")
+        print(f"\n  Código      : {m['codigo']}")
+        print(f"  Nombre      : {m['nombre']}")
+        print(f"  Descripción : {m['descripcion']}")
+        print(f"  Proveedor   : {m['proveedor']}")
+        print(f"  Stock       : {m['stock']}")
+        print(f"  Precio/u    : Q{m['precio']}")
+        print(f"  Adquisición : {m.get('fecha_adquisicion', '-')}")
+        print(f"  Vencimiento : {m.get('fecha_vencimiento') or 'N/A'}")
+
+def editar():
+    data = cargar()
+    codigo = non_empty("Código a editar: ")
+    item = next((m for m in data if m["codigo"] == codigo), None)
+    if not item:
+        print("⚠ No encontrado.")
+        return
+
+    print(f"\nEditando '{item['nombre']}' — Enter para mantener valor actual:")
+    v = input(f"  Nombre [{item['nombre']}]: ").strip()
+    if v: item["nombre"] = v
+    v = input(f"  Descripción [{item['descripcion']}]: ").strip()
+    if v: item["descripcion"] = v
+    v = input(f"  Proveedor [{item['proveedor']}]: ").strip()
+    if v: item["proveedor"] = v
+    v = input(f"  Stock [{item['stock']}]: ").strip()
+    if v and v.isdigit() and int(v) > 0: item["stock"] = int(v)
+    v = input(f"  Precio [{item['precio']}]: ").strip()
+    if v:
+        try:
+            f = float(v)
+            if f >= 0: item["precio"] = f
+        except: pass
+    v = input(f"  Fecha adquisición [{item.get('fecha_adquisicion','')}]: ").strip()
+    if v: item["fecha_adquisicion"] = v
+    v = input(f"  Fecha vencimiento [{item.get('fecha_vencimiento','')}]: ").strip()
+    if v: item["fecha_vencimiento"] = v or None
+
+    guardar(data)
+    print("✅ Actualizado.")
+
+def eliminar():
+    data = cargar()
+    codigo = non_empty("Código a eliminar: ")
+    item = next((m for m in data if m["codigo"] == codigo), None)
+    if not item:
+        print("⚠ No encontrado.")
+        return
+    confirmar = input(f"¿Eliminar '{item['nombre']}'? (s/n): ").strip().lower()
+    if confirmar == "s":
+        data.remove(item)
+        guardar(data)
+        print("✅ Eliminado.")
+    else:
+        print("Cancelado.")

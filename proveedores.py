@@ -42,7 +42,7 @@ def registrar():
 
     data.append(item)
     guardar(data)
-    print("Registrado.")
+    print("✅ Registrado.")
 
 def listar():
     data = cargar()
@@ -51,4 +51,52 @@ def listar():
         print("No hay registros.")
         return
     for p in data:
-        print(f"{p['codigo']} - {p['empresa']}")
+        print(f"\n  Código    : {p['codigo']}")
+        print(f"  Empresa   : {p['empresa']}")
+        print(f"  Contacto  : {p['contacto']}")
+        print(f"  Dirección : {p['direccion']}")
+        print(f"  Celular   : {p['tel_cel']}")
+        print(f"  Fijo      : {p['tel_fijo']}")
+        print(f"  Correo    : {p['correo']}")
+        historial = p.get("historial_transacciones", [])
+        print(f"  Historial : {len(historial)} transacción(es)")
+
+def editar():
+    data = cargar()
+    codigo = non_empty("Código a editar: ")
+    item = next((p for p in data if p["codigo"] == codigo), None)
+    if not item:
+        print("⚠ No encontrado.")
+        return
+
+    print(f"\nEditando '{item['empresa']}' — Enter para mantener valor actual:")
+    v = input(f"  Empresa [{item['empresa']}]: ").strip()
+    if v: item["empresa"] = v
+    v = input(f"  Contacto [{item['contacto']}]: ").strip()
+    if v: item["contacto"] = v
+    v = input(f"  Dirección [{item['direccion']}]: ").strip()
+    if v: item["direccion"] = v
+    v = input(f"  Celular [{item['tel_cel']}]: ").strip()
+    if v: item["tel_cel"] = v
+    v = input(f"  Fijo [{item['tel_fijo']}]: ").strip()
+    if v: item["tel_fijo"] = v
+    v = input(f"  Correo [{item['correo']}]: ").strip()
+    if v: item["correo"] = v
+
+    guardar(data)
+    print("✅ Actualizado.")
+
+def eliminar():
+    data = cargar()
+    codigo = non_empty("Código a eliminar: ")
+    item = next((p for p in data if p["codigo"] == codigo), None)
+    if not item:
+        print("⚠ No encontrado.")
+        return
+    confirmar = input(f"¿Eliminar '{item['empresa']}'? (s/n): ").strip().lower()
+    if confirmar == "s":
+        data.remove(item)
+        guardar(data)
+        print("✅ Eliminado.")
+    else:
+        print("Cancelado.")

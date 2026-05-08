@@ -2,12 +2,14 @@
 # Sprint 4 - Órdenes de Producción
 
 from persistence import load_json, save_json
-from validators import non_empty, positive_int, unique_code
+from validators import non_empty, positive_int, unique_code, date
 import inventario
 import materias_primas
 import productos
 
 FILE = "produccion.json"
+
+ESTADOS_VALIDOS = ["Pendiente", "En Proceso", "Completada", "Cancelada"]
 
 def cargar():
     return load_json(FILE, [])
@@ -30,7 +32,7 @@ def registrar():
 
     print("\nProductos disponibles:")
     for p in prods:
-        print(f"{p['codigo']} - {p['nombre']}")
+        print(f"  {p['codigo']} - {p['nombre']}")
 
     cod_prod = non_empty("Código del producto a fabricar: ")
     prod = next((p for p in prods if p["codigo"] == cod_prod), None)
@@ -42,23 +44,23 @@ def registrar():
 
     print("\nMaterias primas disponibles:")
     for m in mats:
-        print(f"{m['codigo']} - {m['nombre']} (Stock: {m['stock']})")
+        print(f"  {m['codigo']} - {m['nombre']} (Stock: {m['stock']})")
 
     requeridas = []
     print("\nIngrese materias primas requeridas (vacío para terminar):")
     while True:
-        cod_mat = input("Código materia prima: ").strip()
+        cod_mat = input("  Código materia prima: ").strip()
         if cod_mat == "":
             break
         mat = next((m for m in mats if m["codigo"] == cod_mat), None)
         if not mat:
-            print(" No existe.")
+            print("  ⚠ No existe.")
             continue
-        cant = positive_int("Cantidad requerida: ")
+        cant = positive_int("  Cantidad requerida: ")
         requeridas.append({"codigo": cod_mat, "cantidad": cant})
 
-    fecha_inicio = non_empty("Fecha de inicio (YYYY-MM-DD): ")
-    fecha_fin_estimada = non_empty("Fecha de finalización estimada (YYYY-MM-DD): ")
+    fecha_inicio = date("Fecha de inicio (dd/mm/aaaa): ")
+    fecha_fin_estimada = date("Fecha de finalización estimada (dd/mm/aaaa): ")
 
     orden = {
         "codigo": codigo,
@@ -81,7 +83,15 @@ def listar():
         print("No hay registros.")
         return
     for o in data:
-        print(f"{o['codigo']} - {o['producto']} (Estado: {o['estado']})")
+        print(f"\n  Código     : {o['codigo']}")
+        print(f"  Producto   : {o['producto']}")
+        print(f"  Cantidad   : {o['cantidad']}")
+        print(f"  Inicio     : {o.get('fecha_inicio', '-')}")
+        print(f"  Fin est.   : {o.get('fecha_fin_estimada', '-')}")
+        print(f"  Estado     : {o['estado']}")
+        mats = o.get("materias", [])
+        if mats:
+            print(f"  Materias   : " + ", ".join(f"{m['codigo']}×{m['cantidad']}" for m in mats))
 
 def cambiar_estado():
     data = cargar()
@@ -92,11 +102,23 @@ def cambiar_estado():
         print("⚠ No existe.")
         return
 
-    print("Estados: Pendiente / En Proceso / Completada / Cancelada")
+    print(f"  Estado actual: {orden['estado']}")
+    print(f"  Estados válidos: {', '.join(ESTADOS_VALIDOS)}")
     nuevo = non_empty("Nuevo estado: ")
 
-    # Si se completa, actualizar inventario
+    if nuevo not in ESTADOS_VALIDOS:
+        print("⚠ Estado inválido.")
+        return
+
     if orden["estado"] != "Completada" and nuevo == "Completada":
+        inv = inventario.cargar()
+        for m in orden["materias"]:
+            disponible = inv["materias"].get(m["codigo"], 0)
+            if disponible < m["cantidad"]:
+                mat = next((mp for mp in materias_primas.cargar() if mp["codigo"] == m["codigo"]), None)
+                nombre = mat["nombre"] if mat else m["codigo"]
+                print(f"⚠ Stock insuficiente de '{nombre}': disponible {disponible}, requerido {m['cantidad']}.")
+                return
         for m in orden["materias"]:
             inventario.sumar_materia(m["codigo"], -m["cantidad"])
         inventario.sumar_producto(orden["producto"], orden["cantidad"])

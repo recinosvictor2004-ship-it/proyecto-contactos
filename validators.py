@@ -1,8 +1,6 @@
 # validators.py
 # Sprint 1 - Validaciones
 
-import re
-
 def non_empty(msg):
     while True:
         v = input(msg).strip()
@@ -28,20 +26,31 @@ def non_negative_float(msg):
         print("⚠ Ingrese un número válido.")
 
 def email(msg):
-    pattern = r"^[\w\.-]+@[\w\.-]+\.\w+$"
     while True:
         v = input(msg).strip()
-        if re.match(pattern, v):
+        if "@" in v and "." in v.split("@")[-1] and len(v) >= 6:
             return v
         print("⚠ Correo inválido.")
 
 def phone(msg):
-    pattern = r"^[0-9\-\+\s]{7,15}$"
     while True:
         v = input(msg).strip()
-        if re.match(pattern, v):
+        if v.isdigit() and len(v) >= 7:
             return v
-        print("⚠ Teléfono inválido.")
+        print("⚠ Ingrese solo números (mínimo 7 dígitos).")
 
 def unique_code(code, items, key):
     return not any(i[key] == code for i in items)
+
+def date(msg, optional=False):
+    while True:
+        v = input(msg).strip()
+        if optional and v == "":
+            return None
+        partes = v.split("/")
+        if len(partes) == 3 and all(p.isdigit() for p in partes):
+            d, m, y = partes
+            if len(d) == 2 and len(m) == 2 and len(y) == 4:
+                if 1 <= int(d) <= 31 and 1 <= int(m) <= 12 and int(y) >= 2000:
+                    return v
+        print("⚠ Fecha inválida. Use dd/mm/aaaa (ej: 08/05/2026).")

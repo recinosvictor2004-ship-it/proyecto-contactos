@@ -1,0 +1,12 @@
+[
+    {
+        "codigo": "12",
+        "nombre": "Hola",
+        "descripcion": "asdfasdfas",
+        "proveedor": "asdfasdf",
+        "stock": 123,
+        "precio": 4.0,
+        "fecha_adquisicion": "1233-42-23",
+        "fecha_vencimiento": "1235-23-43"
+    }
+]
