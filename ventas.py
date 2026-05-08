@@ -7,7 +7,7 @@ import clientes
 import productos
 import inventario
 
-FILE = "ventas.json"
+FILE = "data/ventas.json"   # ← RUTA ACTUALIZADA
 
 ESTADOS_VALIDOS = ["Pendiente", "En Proceso", "Enviado", "Entregado", "Cancelado"]
 

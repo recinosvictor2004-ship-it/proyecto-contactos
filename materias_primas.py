@@ -5,7 +5,7 @@ from persistence import load_json, save_json
 from validators import non_empty, positive_int, non_negative_float, unique_code, date
 import inventario
 
-FILE = "materias_primas.json"
+FILE = "data/materias_primas.json"   # ← RUTA ACTUALIZADA
 
 def cargar():
     return load_json(FILE, [])

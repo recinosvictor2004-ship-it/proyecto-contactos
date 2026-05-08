@@ -4,7 +4,7 @@
 from persistence import load_json, save_json
 from validators import non_empty, email, phone, unique_code
 
-FILE = "clientes.json"
+FILE = "data/clientes.json"   # ← RUTA ACTUALIZADA
 
 def cargar():
     return load_json(FILE, [])

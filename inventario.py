@@ -3,7 +3,7 @@
 
 from persistence import load_json, save_json
 
-FILE = "inventario.json"
+FILE = "data/inventario.json"   # ← RUTA ACTUALIZADA
 
 def cargar():
     return load_json(FILE, {"materias": {}, "productos": {}})

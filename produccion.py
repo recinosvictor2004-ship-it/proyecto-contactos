@@ -7,7 +7,7 @@ import inventario
 import materias_primas
 import productos
 
-FILE = "produccion.json"
+FILE = "data/produccion.json"   # ← RUTA ACTUALIZADA
 
 ESTADOS_VALIDOS = ["Pendiente", "En Proceso", "Completada", "Cancelada"]
 
